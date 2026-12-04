@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="author" content="phelpstwo (Philipe Gabriel)">
+
+        <link rel="stylesheet" href="style/style.css">
+        <title>Home</title>
+    </head>
+    <body class="body">
+        <nav class="topbar">
+            <a class="topbar-logo" href="#">P H</a>
+            <button class="topbar-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="topbar-menu">
+                <li><a class="tb-menu__links" href="#" aria-current="page">Home</a></li>
+                <li><a class="tb-menu__links" href="#">Projects</a></li>
+                <li><a class="tb-menu__links" href="#">About</a></li>
+                <li><a class="tb-menu__links" href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <hr class="topbar-hr">
+        <main class="main">
+            <section class="sct calculator">
+                <h1 class="sct-title">Simple calculator</h1>
+                <article class="article">
+                    <input class="article__input" id="operation" type="text" placeholder=" " name="operation">
+                    <label class="article__input--label" for="operation">Operation</label>
+                    <p class="sign">⇒</p>
+                    <p class="result">Result will appear here!</p>
+                </article>
+                <button class="sct__btn" onclick="calculator()">Calculate</button>
+                <button class="sct__btn sct__btn--clear" onclick="clearInput()">Clear</button>
+            </section>
+        </main>
+        <script src="script/script.js"></script>
+    </body>
+</html>
