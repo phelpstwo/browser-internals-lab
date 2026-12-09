@@ -37,16 +37,18 @@
         </nav>
         <hr class="topbar-hr">
         <main class="main">
-            <section class="sct calculator">
+            <section class="sct calc">
                 <h1 class="sct-title">Simple calculator</h1>
-                <article class="article">
-                    <input class="article__input" id="operation" type="text" placeholder=" " name="operation">
-                    <label class="article__input--label" for="operation">Operation</label>
-                    <p class="sign">⇒</p>
-                    <p class="result">Result will appear here!</p>
+                <article class="calc-article sct__article">
+                    <input class="calc-article__input" id="operation" type="text" placeholder=" " name="operation">
+                    <label class="calc-article__input--label" for="operation">Operation</label>
+                    <p class="calc-article__sing">⇒</p>
+                    <p class="calc-article__result">Result will appear here!</p>
                 </article>
-                <button class="sct__btn" onclick="calculator()">Calculate</button>
-                <button class="sct__btn sct__btn--clear" onclick="clearInput()">Clear</button>
+                <div class="sct-btn calc-btns">
+                    <button class="sct__btn calc-btns__calc">Calculate</button>
+                    <button class="sct__btn sct__btn--clear calc-btns__clear" onclick="clearInput()">Clear</button>
+                </div>
             </section>
         </main>
         <script src="script/script.js"></script>

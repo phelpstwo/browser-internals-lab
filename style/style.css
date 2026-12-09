@@ -250,11 +250,11 @@ hr {
 
 .sct-title {
     font-family: "Google Sans";
-    font-size: 1.4rem;
+    font-size: 1.8rem;
     margin-bottom: 1rem;
 }
 
-.article {
+.sct__article {
     position: relative;
     display: flex;
     align-items: center;
@@ -263,7 +263,7 @@ hr {
     margin: 1rem 1rem .5rem;
 }
 
-.article__input {
+.calc-article__input {
     display: block;
     outline-style: none;
     padding: .25em .5em;
@@ -276,13 +276,13 @@ hr {
     transition: 200ms ease-in;
 }
 
-.article__input:focus {
+.calc-article__input:focus {
     caret-color: var(--color-focus);
     border-bottom: .1rem solid var(--color-focus);
     transition: 200ms ease-in;
 }
 
-.article__input--label {
+.calc-article__input--label {
     position: absolute;
     font-size: .9rem;
     top: 55%;
@@ -293,8 +293,8 @@ hr {
     transition: 200ms ease-in;
 }
 
-.article__input:focus~.article__input--label,
-.article__input:not(:placeholder-shown)~.article__input--label {
+.calc-article__input:focus~.calc-article__input--label,
+.clac-article__input:not(:placeholder-shown)~.calc-article__input--label {
     top: 0;
     background-image: linear-gradient(var(--color-bg-page) 56%, transparent 35%);
     font-size: .975rem;
@@ -302,7 +302,7 @@ hr {
     transition: 200ms ease-in;
 }
 
-.sign {
+.calc-article__sign {
     font-size: 1.5rem;
 }
 
