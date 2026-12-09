@@ -9,31 +9,20 @@ topbarToggle.addEventListener("click", () => {
 
 const inputElem = document.querySelector(".calc-article__input")
 const calcBtnLabel = document.querySelector(".calc-article__input--label")
-const calcBtn = document.querySelector(".calc-btns__calc")
-let calcBtnHasClicked = false
-let calcBtnHasFocused = false
 
-inputElem.addEventListener("input", () => {
+function calc () {
     document.querySelector(".calc-article__result").textContent = eval(inputElem.value)
-    console.log("[Input]\nBefore: " + inputElem.value + "\nAfter: " + eval(inputElem.value))
-})
+    console.log("Before: " + inputElem.value + "\nAfter: " + eval(inputElem.value))
 
-inputElem.addEventListener("focusout", () => {
+}
+
+inputElem.addEventListener("input", calc)
+inputElem.addEventListener("focus", () => {
+    calcBtnLabel.textContent = "Operation"
+})
+inputElem.addEventListener("blur", () => {
     if (inputElem.value != "") {
         calcBtnLabel.textContent = ""
-    }
-})
-
-inputElem.addEventListener("focusin", () => {
-    if (inputElem.value != "") {
-        calcBtnLabel.textContent = "Operation"
-    }
-})
-
-calcBtn.addEventListener("click", () => {
-    if (inputElem.value != "") {
-        document.querySelector(".calc-article__result").textContent = eval(inputElem.value)
-        console.log("[Button]\nBefore: " + inputElem.value + "\nAfter: " + eval(inputElem.value))
     }
 })
 
