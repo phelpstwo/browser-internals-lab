@@ -1,35 +1,55 @@
 const topbarToggle = document.querySelector(".topbar-toggle")
 const topbarMenu = document.querySelector(".topbar-menu")
 
+function setMenu(open) {
+    topbarMenu.classList.toggle("active", open)
+    topbarToggle.classList.toggle("active", open)
+    topbarToggle.setAttribute("aria-expanded", open)
+}
+
 topbarToggle.addEventListener("click", () => {
-    topbarToggle.classList.toggle("active")
-    topbarMenu.classList.toggle("active")
+    setMenu(!topbarMenu.classList.contains("active"))
+})
+
+topbarMenu.addEventListener("click", (e) => {
+    if (e.target.closest("a")) {
+        setMenu(false)
+    }
+})
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        setMenu(false)
+    }
 })
 
 
-const inputElem = document.querySelector(".calc-article__input")
-const calcBtnLabel = document.querySelector(".calc-article__input--label")
+const inputElem = document.querySelector(".calc-float-field__input")
+const resultElem = document.querySelector(".calc-display__result")
+const inputLabel = document.querySelector(".calc-float-field__input--label")
 
-function calc () {
-    document.querySelector(".calc-article__result").textContent = eval(inputElem.value)
-    console.log("Before: " + inputElem.value + "\nAfter: " + eval(inputElem.value))
-
+function calc() {
+    try {
+        resultElem.textContent = eval(inputElem.value)
+    } catch {
+        resultElem.textContent = "Invalid operation"
+    }
 }
 
 inputElem.addEventListener("input", calc)
 inputElem.addEventListener("focus", () => {
-    calcBtnLabel.textContent = "Operation"
+    if (inputElem.value != "") {
+        inputLabel.textContent = "Operation"
+    }
 })
+
 inputElem.addEventListener("blur", () => {
     if (inputElem.value != "") {
-        calcBtnLabel.textContent = ""
+        inputLabel.textContent = ""
     }
 })
 
 function clearInput() {
-    console.clear()
-    console.log("Fuck you! :)")
-    inputElem.value = "";
-    calcBtnLabel.textContent = "Operation"
-    document.querySelector(".calc-article__result").textContent = "Result will appear here!";
+    inputElem.value = ""
+    resultElem.textContent = "Result will appear here!"
 }

@@ -11,12 +11,12 @@
     <body class="body">
         <nav class="topbar">
             <a class="topbar-logo" href="#">P H</a>
-            <button class="topbar-toggle">
+            <button class="topbar-toggle" type="button"aria-label="Menu" aria-expanded="false" aria-controls="topbar-menu">
                 <span class="topbar-toggle__bar"></span>
                 <span class="topbar-toggle__bar"></span>
                 <span class="topbar-toggle__bar"></span>
             </button>
-            <ul class="topbar-menu">
+            <ul class="topbar-menu" id="topbar-menu">
                 <li><a class="menu-links tb-menu__links" href="#" aria-current="page">
                     <img class="menu-links__icons" src="style/icons/home.svg" alt="">
                     <span>Home</span>
@@ -39,15 +39,19 @@
         <main class="main">
             <section class="sct calc">
                 <h1 class="sct-title">Simple calculator</h1>
-                <article class="calc-article sct__article">
-                    <input class="calc-article__input" id="operation" type="text" placeholder=" " name="operation">
-                    <label class="calc-article__input--label" for="operation">Operation</label>
-                    <p class="calc-article__sing">⇒</p>
-                    <p class="calc-article__result">Result will appear here!</p>
+                <article class="calc-display">
+                    <div class="calc-display__float-field calc-float-field">
+                        <input class="calc-float-field__input" id="operation" type="text" placeholder=" " name="operation">
+                        <label class="calc-float-field__input--label" for="operation">Operation</label>
+                    </div>
+                    <p class="calc-display__result">Result will appear here!</p>
                 </article>
-                <div class="sct-btn calc-btns">
-                    <button class="sct__btn calc-btns__calc" onclick="calc()">Calculate</button>
-                    <button class="sct__btn sct__btn--clear calc-btns__clear" onclick="clearInput()">Clear</button>
+                <div class="calc-btns">
+                    <button class="calc-btn" type="button" onclick="calc()">
+                        <img class="calc-btn__icon" src="style/icons/calculator.svg" alt="">
+                        <span>Calculate</span>
+                    </button>
+                    <button class="calc-btn calc-btn--clear" type="button" onclick="clearInput()">Clear</button>
                 </div>
             </section>
         </main>
